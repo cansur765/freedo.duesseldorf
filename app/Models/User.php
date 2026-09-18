@@ -48,8 +48,8 @@ class User extends Authenticatable implements FilamentUser // 2. Interface imple
     }
 
     // 3. Zugriff auf das Filament Panel erlauben
-    public static function canAccessPanel(Panel $panel): bool
+    public function canAccessPanel(Panel $panel): bool
     {
-        return true; // Erlaubt allen Konten in der users-Tabelle den Login
+        return true;
     }
 }
