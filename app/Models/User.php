@@ -2,14 +2,13 @@
 
 namespace App\Models;
 
-// 1. Filament Import hinzufügen
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable implements FilamentUser // 2. Interface implementieren
+class User extends Authenticatable implements FilamentUser
 {
     use HasFactory, Notifiable;
 
@@ -47,7 +46,9 @@ class User extends Authenticatable implements FilamentUser // 2. Interface imple
         ];
     }
 
-    // 3. Zugriff auf das Filament Panel erlauben
+    /**
+     * Access control for Filament panel.
+     */
     public function canAccessPanel(Panel $panel): bool
     {
         return true;
